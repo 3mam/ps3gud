@@ -31,4 +31,4 @@ Copy the provided **db.json** to the same directory where you have built ps3gud 
 ## Example  
 > ./ps3gud -i BLES01807 -s  
   
-This will provide a list of all available updates for European GTA V version, and allow you to select which to download. To download all patches without selection, simply exclude the -s argument.  
+This will provide a list of all available updates for the European GTA V version, and allow you to select which to download. To download all patches without selection, simply exclude the -s argument.  
