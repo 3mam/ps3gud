@@ -5,21 +5,10 @@ class Args
 {
   public string id { get; private set; } = default!;
   public string download { get; private set; } = default!;
+  public bool selectMode { get; private set; } = false;
   string? _version { get; set; } = default!;
   bool _showHelp = false;
   bool _showVersion = false;
-  public static Args Get(string[] args)
-  {
-    var newArgs = args.Append("\n").Select(v => v.ToLower()).ToArray();
-    return new Args()
-    {
-      _version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(),
-      id = FindArgValue(newArgs, new [] { "-i", "--id" }),
-      download = FindArgValue(newArgs, new [] { "-d", "--download" }),
-      _showHelp = FindArgForShowInfo(newArgs, new [] { "-h", "--help" }),
-      _showVersion = FindArgForShowInfo(newArgs, new [] { "-v", "--version" }),
-    };
-  }
 
   public void CheckIfVariableDefine()
   {
@@ -28,6 +17,20 @@ class Args
       Console.WriteLine("Game Id is not defined");
       Environment.Exit(0);
     }
+  }
+
+  public static Args Get(string[] args)
+  {
+    var newArgs = args.Append("\n").Select(v => v.ToLower()).ToArray();
+    return new Args()
+    {
+      _version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(),
+      id = FindArgValue(newArgs, new [] { "-i", "--id" }),
+      download = FindArgValue(newArgs, new [] { "-d", "--download" }),
+      selectMode = FindArgForShowInfo(newArgs, new [] { "-s", "--select" }),
+      _showHelp = FindArgForShowInfo(newArgs, new [] { "-h", "--help" }),
+      _showVersion = FindArgForShowInfo(newArgs, new [] { "-v", "--version" }),
+    };
   }
 
   public void ShowInfoIfEnable()
@@ -43,12 +46,13 @@ class Args
 PlayStation 3 Games Update Downloader
 
 optional arguments:
-  -h, --help            show this help message and exit
-  -v                    show program's version number and exit
+  -h, --help           show this help message and exit
+  -v                   show program's version number and exit
   -i ID, --id ID
-                        games id
+                       games id
   -d DOWNLOAD, --download DOWNLOAD
-                        download folder
+                       download folder
+  -s, --select         enter interactive selection mode for updates
 ");
       Environment.Exit(0);
     }
