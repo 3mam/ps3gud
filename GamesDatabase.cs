@@ -12,10 +12,10 @@ class GamesDatabase
     };
   }
 
-  public GameData[] FindById(string id)
+  public List<GameData> FindById(string id)
   {
-    var items = _db?.Where(v => v.id == id.ToUpper()).ToArray() ?? default!;
-    if (items.Length == 0)
+    var items = _db?.Where(v => v.id == id.ToUpper()).ToList() ?? default!;
+    if (items.Count == 0)
     {
       Console.ForegroundColor = ConsoleColor.Red;
       Console.WriteLine($"{id} not found!");
@@ -23,5 +23,4 @@ class GamesDatabase
     }
     return items;
   }
-
 }
